@@ -1,0 +1,43 @@
+{
+  "songs": [
+    [
+      "Tidebound",
+      "morrow",
+      [
+        75,
+        202,
+        190
+      ]
+    ],
+    [
+      "Static Bloom",
+      "morrow",
+      [
+        75,
+        202,
+        190
+      ]
+    ],
+    [
+      "Last Transmission",
+      "morrow",
+      [
+        75,
+        202,
+        190
+      ]
+    ]
+  ],
+  "weekCharacters": [
+    "morrow",
+    "bf",
+    "gf"
+  ],
+  "weekBackground": "stage",
+  "storyName": "MOONWAKE",
+  "weekBefore": "",
+  "weekName": "Dead Air",
+  "startUnlocked": true,
+  "hideStoryMode": false,
+  "hideFreeplay": false
+}
