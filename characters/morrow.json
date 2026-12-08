@@ -1,0 +1,85 @@
+{
+  "animations": [
+    {
+      "anim": "idle",
+      "name": "Morrow Idle",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singLEFT",
+      "name": "Morrow Sing Left",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singDOWN",
+      "name": "Morrow Sing Down",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singUP",
+      "name": "Morrow Sing Up",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singRIGHT",
+      "name": "Morrow Sing Right",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singLEFTmiss",
+      "name": "Morrow Miss Left",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singDOWNmiss",
+      "name": "Morrow Miss Down",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singUPmiss",
+      "name": "Morrow Miss Up",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    },
+    {
+      "anim": "singRIGHTmiss",
+      "name": "Morrow Miss Right",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsets": [0, 0]
+    }
+  ],
+  "no_antialiasing": false,
+  "image": "characters/morrow",
+  "position": [0, 0],
+  "healthicon": "morrow",
+  "flip_x": false,
+  "healthbar_colors": [75, 202, 190],
+  "camera_position": [55, 20],
+  "sing_duration": 4,
+  "scale": 1
+}

@@ -1,0 +1,38 @@
+{
+  "character": "Morrow",
+  "role": "The Drowned Dial's lighthouse-radio keeper; a courteous, uncanny moth-like challenger.",
+  "visual_design": {
+    "silhouette": "Tall, narrow coat over a soft, tapered body; broad moth antennae and long folded wing-capes make the head read clearly at gameplay scale.",
+    "face": "Pale warm-gray face, small dark nose, and two luminous sea-glass eyes. The expression is calm and attentive, never monstrous.",
+    "wardrobe": "Deep navy raincoat with a brass dial clasp, teal piping, oversized sleeves, and a small amber lantern clipped at the hip.",
+    "palette": {
+      "midnight_navy": "#171D36",
+      "sea_glass": "#4BCABE",
+      "brass_lantern": "#E7A64A",
+      "fog_gray": "#C9C7BE"
+    },
+    "rendering": "Bold, clean silhouettes; restrained texture; warm lamp highlights against cool moonlit shadows. Keep antennae and wing-cape readable in every pose."
+  },
+  "spritesheet": {
+    "image": "images/characters/morrow.png",
+    "atlas": "Sparrow XML atlas at images/characters/morrow.xml",
+    "prefixes": [
+      "Morrow Idle",
+      "Morrow Sing Left",
+      "Morrow Sing Down",
+      "Morrow Sing Up",
+      "Morrow Sing Right",
+      "Morrow Miss Left",
+      "Morrow Miss Down",
+      "Morrow Miss Up",
+      "Morrow Miss Right"
+    ],
+    "icon_image": "images/icons/icon-morrow.png",
+    "icon_frames": [
+      "Default: composed half-smile, glowing teal eyes, one antenna cocked toward the caller.",
+      "Losing-health: worried narrowed eyes with a small static spark in one eye; same pose and silhouette for legibility."
+    ],
+    "icon_frame_size": [150, 150],
+    "note": "No art is included yet. Export matching atlas frame prefixes before testing the character in-engine."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "stage": "The Drowned Dial",
+  "engine_entry": "stages/drowned-dial.lua",
+  "blueprint_only": true,
+  "canvas_reference": [1280, 720],
+  "layers": [
+    {
+      "id": "night-sky",
+      "depth": "far",
+      "description": "Ink-blue clouded night with sparse salt-white stars; leave clear contrast behind the characters.",
+      "parallax": [0.12, 0.12]
+    },
+    {
+      "id": "moon-and-beacon",
+      "depth": "far-middle",
+      "description": "Low ivory moon. A broad lighthouse beam cuts diagonally across sea haze; beam stays soft and transparent.",
+      "parallax": [0.2, 0.2]
+    },
+    {
+      "id": "drowned-water",
+      "depth": "middle",
+      "description": "Still dark-teal water, broken by thin reflected moonlight and occasional buoy rings.",
+      "parallax": [0.35, 0.35]
+    },
+    {
+      "id": "lighthouse-and-booth",
+      "depth": "middle",
+      "description": "Short lighthouse tower at left with a brass lantern room; the attached radio booth has a round dial window, aerial, cable coil, and one amber ON AIR lamp.",
+      "parallax": [0.7, 0.7]
+    },
+    {
+      "id": "boardwalk",
+      "depth": "near",
+      "description": "Weathered planks, uneven posts, rope rail, tide marks, and a few scattered shells. A low foreground lip frames the characters without covering their feet.",
+      "parallax": [1, 1]
+    },
+    {
+      "id": "lighting-overlays",
+      "depth": "scene",
+      "description": "Soft beacon glow, radio-lamp pulse, signal-noise tint, and final-song dawn tint; keep overlays subtle and behind character art.",
+      "parallax": [0, 0]
+    }
+  ],
+  "song_states": {
+    "Tidebound": {
+      "mood": "playful, moonlit sway",
+      "beacon_alpha": 0.16,
+      "radio_glow_alpha": 0.35,
+      "static_alpha": 0.015,
+      "dawn_alpha": 0
+    },
+    "Static Bloom": {
+      "mood": "uneasy signal bloom; brief lamp flicker on the beat",
+      "beacon_alpha": 0.045,
+      "radio_glow_alpha": 0.78,
+      "static_alpha": 0.22,
+      "dawn_alpha": 0
+    },
+    "Last Transmission": {
+      "mood": "clearer beacon and first warm edge of dawn",
+      "beacon_alpha": 0.32,
+      "radio_glow_alpha": 0.5,
+      "static_alpha": 0,
+      "dawn_alpha": 0.12
+    }
+  },
+  "implementation_note": "This JSON is an art/design companion, not a Psych Engine stage parser input. The Lua file provides a colored-rectangle blockout using Psych Engine 0.6.3 Lua callbacks; replace its blocks with final art later."
+}

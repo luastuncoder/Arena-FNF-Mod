@@ -6,4 +6,4 @@ An original Friday Night Funkin' mod starter for Psych Engine. At a flooded midn
 
 **Stage concept:** The Drowned Dial — a lighthouse broadcast booth above a submerged pier, lit by a rotating beam and flickering radio lamps.
 
-The requested mod folders are scaffolded; charts, art, characters, stages, and scripts are not implemented yet.
+The requested mod folders are scaffolded. Morrow now has a Psych Engine character config and art blueprint, and The Drowned Dial has a Lua blockout plus a companion lighting/layer design JSON. Final spritesheets, music, and charts are still to come.
