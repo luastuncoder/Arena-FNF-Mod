@@ -1,0 +1,11 @@
+{
+  "image": "morrow",
+  "position": [
+    0,
+    0
+  ],
+  "scale": 0.78,
+  "idle_anim": "Morrow Idle",
+  "confirm_anim": "",
+  "flipX": false
+}

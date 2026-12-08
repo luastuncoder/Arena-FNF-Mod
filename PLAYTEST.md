@@ -5,16 +5,17 @@ Target the **Psych Engine 0.6.3** mod layout. The folder structure follows upstr
 ## Install and discover
 
 - [ ] Copy the *contents* of this repository into one folder, e.g. `PsychEngine/mods/MOONWAKE-Dead-Air/`. Do not leave a second nested repository folder between `mods/` and `pack.json`.
-- [ ] Start a MODS_ALLOWED Psych Engine build. Enable **MOONWAKE: Dead Air** from the Mods menu if it is not already active; `pack.json` sets `runsGlobally` to `false`, so the content is scoped to the enabled mod.
-- [ ] In Story Mode, confirm **Dead Air** appears. If it does not, check `weeks/weekList.txt` for `weekMoonwake` and confirm both files are directly under the mod's `weeks/` directory.
-- [ ] Confirm Tidebound, Static Bloom, and Last Transmission are listed in the week and Freeplay. Test Normal first; this slice only supplies the default chart for each.
+- [ ] Start a MODS_ALLOWED Psych Engine build. Enable **MOONWAKE: Dead Air** from the Mods menu if it is not already active; `pack.json` sets `runsGlobally` to `false`, so the content is scoped to the enabled mod. `pack.png` should show the lighthouse/Morrow artwork rather than the question-mark fallback.
+- [ ] In Story Mode, confirm **Dead Air** appears with the custom Drowned Dial background and Morrow menu portrait (not the default character fallback). If the week is missing, check `weeks/weekList.txt` for `weekMoonwake` and confirm both files are directly under the mod's `weeks/` directory.
+- [ ] Confirm Tidebound, Static Bloom, and Last Transmission are listed in the week and Freeplay. Test Normal first; this slice only supplies the default chart for each. Check the Freeplay Morrow icon is full-size, not a stray pixel.
+- [ ] On mobile builds, note that touchscreen buttons and any tap/finger indicators are client overlays. Hide/disable them in the client before judging the HUD screenshot; the mod does not inject those controls.
 
 ## Character and HUD
 
 - [ ] Confirm Morrow appears as the opponent (not the fallback BF) and stands on the pier without being cut off. Check both the idle pose and the left/down/up/right sing animations.
-- [ ] Deliberately miss notes and check the four `sing*miss` animations. Watch for wrong prefixes, clipped pose bounds, visible checker pixels, or foot drift between poses.
+- [ ] Deliberately miss notes and check the four `sing*miss` poses. Each atlas animation currently has one source frame, so it will switch poses rather than interpolate; do not expect smooth frame animation until additional source frames are supplied. Watch for wrong prefixes, clipped pose bounds, visible checker pixels, or foot drift between poses.
 - [ ] Compare character scale, position, camera framing, and each directional offset. Make small edits in `characters/morrow.json` after recording the song, difficulty, animation, and desired offset.
-- [ ] Confirm the opponent health icon loads `images/icons/icon-morrow.png`; check both the composed and strained cells as health crosses the midpoint. If the HUD image is missing or shifted, verify the `healthicon` ID and 300x150 two-cell strip.
+- [ ] Confirm the opponent health icon loads through the current `images/icons/morrow.png` path (the legacy `icon-morrow.png` alias remains available); check both composed and strained cells as health crosses the midpoint. If the HUD image is missing or shifted, verify the `healthicon` ID and 300x150 two-cell strip.
 
 ## Stage and mood
 
@@ -25,7 +26,7 @@ Target the **Psych Engine 0.6.3** mod layout. The folder structure follows upstr
 
 ## Audio and chart sync
 
-- [ ] Play each song from start to finish. Confirm both `Inst.ogg` and `Voices.ogg` start together and remain in sync; the current vocals are wordless synthesized demos, not final performances.
+- [ ] Play each song from start to finish. Confirm both `Inst.ogg` and `Voices.ogg` start together and remain in sync; checked-in vocals remain wordless synthetic demos, not BF-SF2 renders or final performances. To render chart-aligned phrases from your local soundfont, install FluidSynth and run `python3 scripts/generate_moonwake_music.py --soundfont /path/to/file.sf2` (or set `MOONWAKE_SOUNDFONT`).
 - [ ] Check tempo/feel (112 BPM swing, 136 BPM glitch, 96 BPM half-time), sustains in Last Transmission, and both opponent/player sections. In this Psych 0.6.3 chart schema, direction lanes are `0..3`; `mustHitSection` determines which side owns them, while `4..7` explicitly flips a note to the other side.
 - [ ] If hits consistently feel early/late, first check the engine's note-offset/audio settings; record the song, difficulty, and approximate drift before editing chart timestamps.
 - [ ] Check the end of each song for a clean chart/audio ending and verify a retry or returning to menus does not leave stage sprites behind.
@@ -38,7 +39,7 @@ From the mod root, run:
 python3 scripts/validate_moonwake.py
 ```
 
-This standard-library checker validates Psych Engine JSON fields, Sparrow/icon and stage paths, week registration, chart lanes/grid, and Ogg Vorbis page checksums. It cannot replace a real playthrough.
+This standard-library checker validates Psych Engine JSON fields, pack/week/menu art, Sparrow/icon and stage paths, week registration, chart lanes/grid, and Ogg Vorbis page checksums. It cannot replace a real playthrough.
 
 ## Upstream references used
 

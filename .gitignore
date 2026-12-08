@@ -1,0 +1,10 @@
+# Local soundfonts are licensed reference/rendering inputs, never mod assets.
+*.sf2
+*.sf3
+/soundfonts/
+
+# Local Python environment and generated release bundle.
+.venv/
+__pycache__/
+*.py[cod]
+release/

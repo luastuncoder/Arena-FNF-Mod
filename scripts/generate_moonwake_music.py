@@ -2,15 +2,21 @@
 """Deterministically generate MOONWAKE demo songs, Psych Engine charts, and week data.
 
 Requires numpy and imageio-ffmpeg (scripts/requirements-music.txt). The generated
-wordless synthetic vocals are placeholders for later recorded performances.
+vocal phrases are chart-aligned. Point --soundfont (or MOONWAKE_SOUNDFONT) at a
+local BF SF2 and install FluidSynth to render them from that soundfont. Without
+those inputs, the legacy wordless synth demo is rendered as an explicit fallback.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import math
+import os
+import shutil
 import struct
 import subprocess
+import sys
 import tempfile
 import wave
 from pathlib import Path
@@ -167,6 +173,7 @@ def build_chart(track: dict) -> tuple[dict, list[tuple[float, float, int, str]]]
         must_hit = bar % 2 == 1
         notes: list[list[float | int | str]] = []
         steps = note_pattern(track, bar)
+        chord = track["progression"][bar % len(track["progression"])]
         for i, step in enumerate(steps):
             lane = (i + bar * 3 + (1 if track["style"] == "glitch" else 0)) % 4
             # Psych 0.6.3 uses 0..3 for the active side and flips ownership
@@ -177,15 +184,20 @@ def build_chart(track: dict) -> tuple[dict, list[tuple[float, float, int, str]]]
             if track["style"] == "dawn" and bar % 8 == 7 and step == 0:
                 sustain = round(beat_seconds * 1000.0 * 1.5, 3)
             notes.append([strum_ms, lane_data, sustain, ""])
-            midi = 60 + [0, 2, 5, 7][lane]
-            # The same note times drive the generated stem, so chart and demo vocals align.
-            vocals.append((strum_ms / 1000.0, max(0.16, (sustain / 1000.0) if sustain else beat_seconds * 0.31), midi, "player" if must_hit else "morrow"))
+            singer = "player" if must_hit else "morrow"
+            # Voice pitches follow each bar's chord; the player sits higher while
+            # Morrow answers in a warmer, lower register. Every cue is a chart note.
+            midi = chord[(i + bar) % len(chord)] + (12 if singer == "player" else 0)
+            if i % 2 == 0:
+                duration = (sustain / 1000.0) if sustain else beat_seconds * (0.48 if i in (0, 4) else 0.34)
+                vocals.append((strum_ms / 1000.0, max(0.16, duration), midi, singer))
             # Occasional two-note harmony/chord on phrase anchors, kept on the same side.
             if i in (0, 4) and len(steps) >= 6:
                 harmony_lane = (lane + 2) % 4
                 harmony_data = harmony_lane
                 notes.append([strum_ms, harmony_data, 0.0, ""])
-                vocals.append((strum_ms / 1000.0, beat_seconds * 0.26, 67 + [0, 2, 5, 7][harmony_lane], "player" if must_hit else "morrow"))
+                harmony_midi = chord[(i + bar + 2) % len(chord)] + (12 if must_hit else 0)
+                vocals.append((strum_ms / 1000.0, beat_seconds * 0.30, harmony_midi, singer))
         notes.sort(key=lambda note: (note[0], note[1]))
         sections.append({
             "sectionNotes": notes,
@@ -285,6 +297,102 @@ def render_vocals(track: dict, length: float, events: list[tuple[float, float, i
     return np.tanh(buffer * 1.1).astype(np.float32)
 
 
+def midi_variable_length(value: int) -> bytes:
+    value = max(0, int(value))
+    encoded = [value & 0x7F]
+    value >>= 7
+    while value:
+        encoded.insert(0, (value & 0x7F) | 0x80)
+        value >>= 7
+    return bytes(encoded)
+
+
+def write_vocal_midi(path: Path, track: dict, events: list[tuple[float, float, int, str]],
+                     singer: str, bank: int, program: int, length: float) -> None:
+    """Write a stable single-channel SMF; beat timing stays tied to chart notes."""
+    bpm = track["bpm"]
+    ticks_per_beat = 480
+    end_tick = round(length * bpm / 60.0 * ticks_per_beat)
+    tempo = round(60_000_000 / bpm)
+    scheduled: list[tuple[int, int, bytes]] = [
+        (0, -4, b"\xff\x51\x03" + tempo.to_bytes(3, "big")),
+        (0, -3, bytes((0xB0, 0, (bank >> 7) & 0x7F))),
+        (0, -2, bytes((0xB0, 32, bank & 0x7F))),
+        (0, -1, bytes((0xC0, program & 0x7F))),
+    ]
+    for start, duration, note, actor in events:
+        if actor != singer:
+            continue
+        start_tick = max(0, round(start * bpm / 60.0 * ticks_per_beat))
+        stop_tick = max(start_tick + 1, round((start + duration) * bpm / 60.0 * ticks_per_beat))
+        velocity = 86 if singer == "player" else 78
+        scheduled.append((start_tick, 1, bytes((0x90, note & 0x7F, velocity))))
+        scheduled.append((stop_tick, 0, bytes((0x80, note & 0x7F, 0))))
+    scheduled.sort(key=lambda event: (event[0], event[1], event[2]))
+
+    body = bytearray()
+    previous_tick = 0
+    for tick, _, message in scheduled:
+        body.extend(midi_variable_length(tick - previous_tick))
+        body.extend(message)
+        previous_tick = tick
+    final_tick = max(end_tick, previous_tick)
+    body.extend(midi_variable_length(final_tick - previous_tick))
+    body.extend(b"\xff\x2f\x00")
+    track_chunk = b"MTrk" + struct.pack(">I", len(body)) + body
+    header = b"MThd" + struct.pack(">IHHH", 6, 0, 1, ticks_per_beat)
+    path.write_bytes(header + track_chunk)
+
+
+def read_stereo_wav(path: Path, frames: int) -> np.ndarray:
+    with wave.open(str(path), "rb") as wav:
+        channels, sample_width, sample_rate = wav.getnchannels(), wav.getsampwidth(), wav.getframerate()
+        if sample_width != 2 or sample_rate != SAMPLE_RATE or channels not in (1, 2):
+            raise ValueError(f"FluidSynth must render 16-bit mono/stereo at {SAMPLE_RATE} Hz: {path}")
+        raw = wav.readframes(wav.getnframes())
+    samples = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768.0
+    samples = samples.reshape((-1, channels))
+    if channels == 1:
+        samples = np.repeat(samples, 2, axis=1)
+    result = np.zeros((frames, 2), dtype=np.float32)
+    count = min(frames, len(samples))
+    result[:count] = samples[:count]
+    return result
+
+
+def render_soundfont_vocals(track: dict, length: float,
+                            events: list[tuple[float, float, int, str]],
+                            soundfont: Path, fluidsynth: str, temporary_dir: Path,
+                            bf_bank: int, bf_program: int,
+                            morrow_bank: int, morrow_program: int) -> np.ndarray:
+    frames = int(math.ceil(length * SAMPLE_RATE))
+    mixed = np.zeros((frames, 2), dtype=np.float32)
+    for singer, bank, program, pan, gain in (
+        ("player", bf_bank, bf_program, 0.20, 0.90),
+        ("morrow", morrow_bank, morrow_program, -0.20, 0.86),
+    ):
+        midi_path = temporary_dir / f"{singer}.mid"
+        wav_path = temporary_dir / f"{singer}.wav"
+        write_vocal_midi(midi_path, track, events, singer, bank, program, length)
+        command = [fluidsynth, "-ni", "-q", "-R", "-C", "-r", str(SAMPLE_RATE),
+                   "-g", "0.72", "-F", str(wav_path), "-T", "wav", str(soundfont), str(midi_path)]
+        try:
+            subprocess.run(command, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                           env={**os.environ, "LC_ALL": "C", "TZ": "UTC"})
+        except subprocess.CalledProcessError as exc:
+            detail = exc.stderr.decode("utf-8", errors="replace").strip()[-1200:]
+            raise RuntimeError(f"FluidSynth failed for {singer}: {detail or 'no diagnostic output'}") from exc
+        if not wav_path.is_file():
+            raise RuntimeError("FluidSynth completed without writing its requested WAV output")
+        actor_audio = read_stereo_wav(wav_path, frames)
+        left, right = equal_power_pan(pan)
+        mixed[:, 0] += actor_audio[:, 0] * (left * gain)
+        mixed[:, 1] += actor_audio[:, 1] * (right * gain)
+    peak = float(np.max(np.abs(mixed))) or 1.0
+    mixed *= min(1.0, 0.58 / peak)
+    return np.tanh(mixed * 1.1).astype(np.float32)
+
+
 def ogg_crc_table() -> list[int]:
     table = []
     for value in range(256):
@@ -354,7 +462,7 @@ def write_week() -> None:
     week = {
         "songs": [[track["title"], "morrow", [75, 202, 190]] for track in TRACKS],
         "weekCharacters": ["morrow", "bf", "gf"],
-        "weekBackground": "stage",
+        "weekBackground": "drowned-dial",
         "storyName": "MOONWAKE",
         "weekBefore": "",
         "weekName": "Dead Air",
@@ -370,6 +478,31 @@ def write_week() -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--soundfont", type=Path, default=Path(os.environ["MOONWAKE_SOUNDFONT"])
+                        if os.environ.get("MOONWAKE_SOUNDFONT") else None,
+                        help="Local SF2/SF3 path (or set MOONWAKE_SOUNDFONT); never copied into the repo")
+    parser.add_argument("--fluidsynth", default=os.environ.get("FLUIDSYNTH_BIN") or shutil.which("fluidsynth"),
+                        help="FluidSynth executable (or set FLUIDSYNTH_BIN)")
+    parser.add_argument("--bf-bank", type=int, default=int(os.environ.get("MOONWAKE_BF_BANK", "0")))
+    parser.add_argument("--bf-program", type=int, default=int(os.environ.get("MOONWAKE_BF_PROGRAM", "53")))
+    parser.add_argument("--morrow-bank", type=int, default=int(os.environ.get("MOONWAKE_MORROW_BANK", "0")))
+    parser.add_argument("--morrow-program", type=int, default=int(os.environ.get("MOONWAKE_MORROW_PROGRAM", "54")))
+    args = parser.parse_args()
+    for label, bank in (("BF", args.bf_bank), ("Morrow", args.morrow_bank)):
+        if not 0 <= bank <= 16383:
+            parser.error(f"{label} bank must be 0..16383")
+    for label, program in (("BF", args.bf_program), ("Morrow", args.morrow_program)):
+        if not 0 <= program <= 127:
+            parser.error(f"{label} program must be 0..127 (General MIDI zero-based)")
+    soundfont = args.soundfont.expanduser().resolve() if args.soundfont else None
+    if soundfont is not None and not soundfont.is_file():
+        parser.error(f"Soundfont is not a readable file: {soundfont}")
+    if soundfont is not None and not args.fluidsynth:
+        parser.error("A soundfont was provided, but FluidSynth was not found; install it or set FLUIDSYNTH_BIN")
+    if soundfont is None:
+        print("NOTE: no SF2/SF3 provided; rendering wordless synthetic demo vocals. Set MOONWAKE_SOUNDFONT to use the BF soundfont.", file=sys.stderr)
+
     generated: list[tuple[dict, Path, Path, Path]] = []
     with tempfile.TemporaryDirectory(prefix="moonwake-audio-") as temp:
         temp_path = Path(temp)
@@ -377,20 +510,28 @@ def main() -> None:
             song, vocal_events = build_chart(track)
             beat_length = 60.0 / track["bpm"]
             duration = BARS * 4 * beat_length
+            song_temp = temp_path / track["slug"]
+            song_temp.mkdir(parents=True, exist_ok=True)
             folder = ROOT / "songs" / track["slug"]
             folder.mkdir(parents=True, exist_ok=True)
             rng = np.random.default_rng(track["seed"])
             instrumental = render_instrumental(track, duration, rng)
-            voices = render_vocals(track, duration, vocal_events)
+            voices = (render_soundfont_vocals(track, duration, vocal_events, soundfont,
+                                              args.fluidsynth, song_temp, args.bf_bank,
+                                              args.bf_program, args.morrow_bank,
+                                              args.morrow_program)
+                      if soundfont is not None else render_vocals(track, duration, vocal_events))
             inst_path, voices_path = folder / "Inst.ogg", folder / "Voices.ogg"
-            write_ogg(instrumental, inst_path, temp_path)
-            write_ogg(voices, voices_path, temp_path)
+            write_ogg(instrumental, inst_path, song_temp)
+            write_ogg(voices, voices_path, song_temp)
             chart_path = write_chart(track, song)
             generated.append((track, inst_path, voices_path, chart_path))
     write_week()
     for track, inst, voices, chart in generated:
         seconds = BARS * 4 * 60 / track["bpm"]
         print(f"{track['title']}: {track['bpm']} BPM, {BARS} bars, {seconds:.1f}s; {inst.relative_to(ROOT)}, {voices.relative_to(ROOT)}, {chart.relative_to(ROOT)}")
+    if soundfont is not None:
+        print(f"Rendered chart-aligned vocal parts with {soundfont.name}; BF program {args.bf_bank}:{args.bf_program}, Morrow program {args.morrow_bank}:{args.morrow_program}.")
 
 
 if __name__ == "__main__":

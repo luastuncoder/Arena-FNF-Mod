@@ -27,7 +27,9 @@
       "Morrow Miss Up",
       "Morrow Miss Right"
     ],
-    "icon_image": "images/icons/icon-morrow.png",
+    "icon_image": "images/icons/morrow.png",
+    "icon_legacy_image": "images/icons/icon-morrow.png",
+    "menu_character": "images/menucharacters/morrow.json",
     "icon_frames": [
       "Default: composed half-smile, glowing teal eyes, one antenna cocked toward the caller.",
       "Losing-health: worried narrowed eyes with a small static spark in one eye; same pose and silhouette for legibility."

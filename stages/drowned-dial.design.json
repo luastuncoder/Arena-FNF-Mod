@@ -1,6 +1,8 @@
 {
   "stage": "The Drowned Dial",
   "engine_entry": "stages/drowned-dial.lua",
+  "week_menu_background": "images/menubackgrounds/menu_drowned-dial.png",
+  "week_menu_background_id": "drowned-dial",
   "companion_document": true,
   "source_sheet": "User-provided flattened panorama with labeled lower reference cards. The panorama is used as the clean backplate; its source art cannot be perfectly separated into original objects.",
   "canvas_reference": [2048, 1080],

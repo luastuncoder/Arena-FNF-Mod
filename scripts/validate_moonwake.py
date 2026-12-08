@@ -96,6 +96,8 @@ def main() -> int:
     require(pack.get("name") == "MOONWAKE: Dead Air", "pack.json name mismatch")
     require(pack.get("runsGlobally") is False, "pack.json should set runsGlobally to false")
     require(isinstance(pack.get("color"), list) and len(pack["color"]) == 3, "pack.json color must be RGB")
+    require((ROOT / "pack.png").is_file(), "Mods menu icon missing: pack.png")
+    require(png_size(ROOT / "pack.png") == (150, 150), "Mods menu pack.png must be a 150x150 tile")
 
     char = load_json(ROOT / "characters/morrow.json")
     image_stub = char.get("image", "")
@@ -108,10 +110,25 @@ def main() -> int:
     subtextures = [node.get("name", "") for node in xml.findall("SubTexture")]
     require(prefixes and all(f"{prefix}0000" in subtextures for prefix in prefixes),
             "A configured Morrow animation prefix has no Sparrow frame")
-    icon_path = ROOT / "images/icons" / f"icon-{char.get('healthicon', '')}.png"
-    require(icon_path.is_file(), f"Health icon not found: {icon_path.relative_to(ROOT)}")
+    icon_id = char.get("healthicon", "")
+    icon_path = ROOT / "images/icons" / f"{icon_id}.png"
+    legacy_icon_path = ROOT / "images/icons" / f"icon-{icon_id}.png"
+    require(icon_path.is_file() and legacy_icon_path.is_file(),
+            f"Canonical/legacy health icon missing for {icon_id}")
     width, height = png_size(icon_path)
     require(width >= 300 and height >= 150, "Psych Engine health icon must be at least 300x150")
+    require(png_size(icon_path) == png_size(legacy_icon_path), "Canonical and legacy health icon sizes differ")
+
+    menu_character = load_json(ROOT / "images/menucharacters/morrow.json")
+    menu_image = menu_character.get("image", "")
+    menu_png = ROOT / "images/menucharacters" / f"{menu_image}.png"
+    menu_xml = ROOT / "images/menucharacters" / f"{menu_image}.xml"
+    require(menu_png.is_file() and menu_xml.is_file(), "Story Mode Morrow menu portrait/Sparrow atlas missing")
+    menu_atlas = ET.parse(menu_xml).getroot()
+    idle_prefix = menu_character.get("idle_anim", "")
+    require(menu_atlas.get("imagePath") == menu_png.name and
+            any(node.get("name") == f"{idle_prefix}0000" for node in menu_atlas.findall("SubTexture")),
+            "Story Mode menu portrait animation prefix or atlas imagePath mismatch")
 
     stage = load_json(ROOT / "stages/drowned-dial.json")
     engine_stage_fields = ("directory", "defaultZoom", "isPixelStage", "boyfriend", "girlfriend",
@@ -138,6 +155,11 @@ def main() -> int:
     require({"freeplayColor", "hiddenUntilUnlocked", "difficulties"}.issubset(week),
             "weekMoonwake.json is missing standard WeekData optional fields")
     require(len(week.get("songs", [])) == 3, "Dead Air week should contain all three songs")
+    background = week.get("weekBackground", "")
+    week_background = ROOT / "images/menubackgrounds" / f"menu_{background}.png"
+    require(week_background.is_file(), f"Story Mode week background missing: {week_background.relative_to(ROOT)}")
+    require(png_size(week_background)[0] >= 640 and png_size(week_background)[1] >= 360,
+            "Story Mode week background is unexpectedly small")
 
     checked_songs = 0
     for entry in week["songs"]:
@@ -174,7 +196,7 @@ def main() -> int:
             validate_ogg(audio)
         checked_songs += 1
 
-    print(f"PASS: parsed {len(json_paths)} JSON files; Morrow Sparrow/icon paths; Psych stage JSON/Lua layers;")
+    print(f"PASS: parsed {len(json_paths)} JSON files; pack/week/menu/character/icon assets; Psych stage JSON/Lua layers;")
     print(f"      weekList/WeekData and {checked_songs} chart/audio pairs (Ogg CRCs, section sides, 16th grids).")
     return 0
 
