@@ -66,6 +66,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -76,66 +77,67 @@
         "sectionNotes": [
           [
             2142.857,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             2142.857,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             2544.643,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             2678.571,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             3080.357,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             3214.286,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             3214.286,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             3616.071,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             3750.0,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             4151.786,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -206,6 +208,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -216,54 +219,55 @@
         "sectionNotes": [
           [
             6428.571,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             6428.571,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             6830.357,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             7232.143,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             7500.0,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             7901.786,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             7901.786,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             8303.571,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -334,6 +338,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -344,66 +349,67 @@
         "sectionNotes": [
           [
             10714.286,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             10714.286,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             11116.071,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             11250.0,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             11651.786,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             11785.714,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             11785.714,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             12187.5,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             12321.429,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             12723.214,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -474,6 +480,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -484,54 +491,55 @@
         "sectionNotes": [
           [
             15000.0,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             15000.0,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             15401.786,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             15803.571,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             16071.429,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             16473.214,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             16473.214,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             16875.0,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -602,6 +610,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -612,66 +621,67 @@
         "sectionNotes": [
           [
             19285.714,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             19285.714,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             19687.5,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             19821.429,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             20223.214,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             20357.143,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             20357.143,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             20758.929,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             20892.857,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             21294.643,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -742,6 +752,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -752,54 +763,55 @@
         "sectionNotes": [
           [
             23571.429,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             23571.429,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             23973.214,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             24375.0,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             24642.857,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             25044.643,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             25044.643,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             25446.429,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -870,6 +882,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -880,66 +893,67 @@
         "sectionNotes": [
           [
             27857.143,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             27857.143,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             28258.929,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             28392.857,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             28794.643,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             28928.571,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             28928.571,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             29330.357,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             29464.286,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             29866.071,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1010,6 +1024,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1020,54 +1035,55 @@
         "sectionNotes": [
           [
             32142.857,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             32142.857,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             32544.643,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             32946.429,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             33214.286,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             33616.071,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             33616.071,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             34017.857,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1138,6 +1154,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1148,66 +1165,67 @@
         "sectionNotes": [
           [
             36428.571,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             36428.571,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             36830.357,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             36964.286,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             37366.071,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             37500.0,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             37500.0,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             37901.786,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             38035.714,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             38437.5,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1278,6 +1296,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1288,54 +1307,55 @@
         "sectionNotes": [
           [
             40714.286,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             40714.286,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             41116.071,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             41517.857,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             41785.714,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             42187.5,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             42187.5,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             42589.286,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1406,6 +1426,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1416,66 +1437,67 @@
         "sectionNotes": [
           [
             45000.0,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             45000.0,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             45401.786,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             45535.714,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             45937.5,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             46071.429,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             46071.429,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             46473.214,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             46607.143,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             47008.929,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1546,6 +1568,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1556,54 +1579,55 @@
         "sectionNotes": [
           [
             49285.714,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             49285.714,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             49687.5,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             50089.286,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             50357.143,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             50758.929,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             50758.929,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             51160.714,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1674,6 +1698,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1684,66 +1709,67 @@
         "sectionNotes": [
           [
             53571.429,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             53571.429,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             53973.214,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             54107.143,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             54508.929,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             54642.857,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             54642.857,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             55044.643,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             55178.571,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             55580.357,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1814,6 +1840,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1824,54 +1851,55 @@
         "sectionNotes": [
           [
             57857.143,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             57857.143,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             58258.929,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             58660.714,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             58928.571,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             59330.357,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             59330.357,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             59732.143,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -1942,6 +1970,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -1952,66 +1981,67 @@
         "sectionNotes": [
           [
             62142.857,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             62142.857,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             62544.643,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             62678.571,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             63080.357,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             63214.286,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             63214.286,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             63616.071,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             63750.0,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             64151.786,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,
@@ -2082,6 +2112,7 @@
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": false,
         "gfSection": false,
         "altAnim": false,
@@ -2092,54 +2123,55 @@
         "sectionNotes": [
           [
             66428.571,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             66428.571,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             66830.357,
-            6,
+            2,
             0.0,
             ""
           ],
           [
             67232.143,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             67500.0,
-            4,
+            0,
             0.0,
             ""
           ],
           [
             67901.786,
-            5,
+            1,
             0.0,
             ""
           ],
           [
             67901.786,
-            7,
+            3,
             0.0,
             ""
           ],
           [
             68303.571,
-            6,
+            2,
             0.0,
             ""
           ]
         ],
         "sectionBeats": 4,
+        "typeOfSection": 0,
         "mustHitSection": true,
         "gfSection": false,
         "altAnim": false,

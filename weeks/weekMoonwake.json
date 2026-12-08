@@ -37,7 +37,14 @@
   "storyName": "MOONWAKE",
   "weekBefore": "",
   "weekName": "Dead Air",
+  "freeplayColor": [
+    75,
+    202,
+    190
+  ],
   "startUnlocked": true,
+  "hiddenUntilUnlocked": false,
   "hideStoryMode": false,
-  "hideFreeplay": false
+  "hideFreeplay": false,
+  "difficulties": ""
 }

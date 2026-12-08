@@ -169,7 +169,9 @@ def build_chart(track: dict) -> tuple[dict, list[tuple[float, float, int, str]]]
         steps = note_pattern(track, bar)
         for i, step in enumerate(steps):
             lane = (i + bar * 3 + (1 if track["style"] == "glitch" else 0)) % 4
-            lane_data = lane + (4 if must_hit else 0)
+            # Psych 0.6.3 uses 0..3 for the active side and flips ownership
+            # only for explicit 4..7 opponent/player crossover notes.
+            lane_data = lane
             strum_ms = round((bar * 16 + step) * step_ms, 3)
             sustain = 0.0
             if track["style"] == "dawn" and bar % 8 == 7 and step == 0:
@@ -181,16 +183,17 @@ def build_chart(track: dict) -> tuple[dict, list[tuple[float, float, int, str]]]
             # Occasional two-note harmony/chord on phrase anchors, kept on the same side.
             if i in (0, 4) and len(steps) >= 6:
                 harmony_lane = (lane + 2) % 4
-                harmony_data = harmony_lane + (4 if must_hit else 0)
+                harmony_data = harmony_lane
                 notes.append([strum_ms, harmony_data, 0.0, ""])
                 vocals.append((strum_ms / 1000.0, beat_seconds * 0.26, 67 + [0, 2, 5, 7][harmony_lane], "player" if must_hit else "morrow"))
         notes.sort(key=lambda note: (note[0], note[1]))
         sections.append({
             "sectionNotes": notes,
             "sectionBeats": 4,
+            "typeOfSection": 0,
             "mustHitSection": must_hit,
             "gfSection": False,
-            "altAnim": track["style"] == "glitch" and bar % 4 == 3,
+            "altAnim": False,
             "changeBPM": False,
             "bpm": bpm,
         })
@@ -355,9 +358,12 @@ def write_week() -> None:
         "storyName": "MOONWAKE",
         "weekBefore": "",
         "weekName": "Dead Air",
+        "freeplayColor": [75, 202, 190],
         "startUnlocked": True,
+        "hiddenUntilUnlocked": False,
         "hideStoryMode": False,
         "hideFreeplay": False,
+        "difficulties": "",
     }
     (weeks / "weekMoonwake.json").write_text(json.dumps(week, indent=2) + "\n", encoding="utf-8")
     (weeks / "weekList.txt").write_text("weekMoonwake\n", encoding="utf-8")
