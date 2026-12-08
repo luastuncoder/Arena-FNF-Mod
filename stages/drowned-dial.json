@@ -1,8 +1,9 @@
 {
   "stage": "The Drowned Dial",
   "engine_entry": "stages/drowned-dial.lua",
-  "blueprint_only": true,
-  "canvas_reference": [1280, 720],
+  "companion_document": true,
+  "canvas_reference": [1920, 1080],
+  "preview_resolution": [1280, 720],
   "layers": [
     {
       "id": "night-sky",
@@ -64,5 +65,5 @@
       "dawn_alpha": 0.12
     }
   },
-  "implementation_note": "This JSON is an art/design companion, not a Psych Engine stage parser input. The Lua file provides a colored-rectangle blockout using Psych Engine 0.6.3 Lua callbacks; replace its blocks with final art later."
+  "implementation_note": "This JSON is an art/design companion, not a Psych Engine stage parser input. The Lua file loads the generated PNG layers from images/stages/drowned-dial/ and applies per-song alpha changes; replace these placeholder layers with final art later."
 }

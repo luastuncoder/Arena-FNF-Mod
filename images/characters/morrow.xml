@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="morrow.png">
+  <SubTexture name="Morrow Idle0000" x="0" y="0" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Idle0001" x="320" y="0" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Idle0002" x="640" y="0" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Idle0003" x="960" y="0" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Left0000" x="0" y="420" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Left0001" x="320" y="420" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Down0000" x="640" y="420" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Down0001" x="960" y="420" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Up0000" x="0" y="840" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Up0001" x="320" y="840" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Right0000" x="640" y="840" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Sing Right0001" x="960" y="840" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Left0000" x="0" y="1260" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Left0001" x="320" y="1260" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Down0000" x="640" y="1260" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Down0001" x="960" y="1260" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Up0000" x="0" y="1680" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Up0001" x="320" y="1680" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Right0000" x="640" y="1680" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+  <SubTexture name="Morrow Miss Right0001" x="960" y="1680" width="320" height="420" frameX="0" frameY="0" frameWidth="320" frameHeight="420" />
+</TextureAtlas>
