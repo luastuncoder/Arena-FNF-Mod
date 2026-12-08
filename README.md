@@ -6,6 +6,6 @@ An original Friday Night Funkin' mod starter for Psych Engine. At a flooded midn
 
 **Stage concept:** The Drowned Dial — a lighthouse broadcast booth above a submerged pier, lit by a rotating beam and flickering radio lamps.
 
-The requested mod folders are scaffolded. Morrow now has a Psych Engine character config, generated Sparrow atlas/icon placeholders, and an art blueprint. The Drowned Dial has generated layered PNG placeholders, a Lua stage loader, and a companion lighting/layer design JSON. Final art, music, and charts are still to come.
+The repository includes Morrow's Psych Engine character config and Sparrow atlas, the composed/strained health-icon strip, and The Drowned Dial stage assets with Lua mood lighting. Final music and charts are still to come.
 
-To regenerate the placeholder PNGs and Sparrow atlas, install `scripts/requirements-art.txt` and run `python3 scripts/generate_moonwake_art.py` from the repository root.
+To re-import the pose/icon/stage sheets, install `scripts/requirements-art.txt` and run `python3 scripts/generate_moonwake_art.py --morrow-sheet <poses.png> --icon-sheet <icons.png> --stage-sheet <stage.png>` from the repository root. The source sheets are not checked in; the generated PNGs and Sparrow XML are. The pose sheet's checkerboard is keyed to alpha, and isolated crop fragments are discarded. The stage sheet is a flattened panorama plus labeled reference cards rather than separate source layers, so its stage PNGs are clean aligned region patches, not recovered original object layers; see `images/stages/drowned-dial/stage-preview.png` for the composite.

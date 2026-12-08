@@ -2,68 +2,60 @@
   "stage": "The Drowned Dial",
   "engine_entry": "stages/drowned-dial.lua",
   "companion_document": true,
-  "canvas_reference": [1920, 1080],
-  "preview_resolution": [1280, 720],
+  "source_sheet": "User-provided flattened panorama with labeled lower reference cards. The panorama is used as the clean backplate; its source art cannot be perfectly separated into original objects.",
+  "canvas_reference": [2048, 1080],
+  "art_bounds": [0, 0, 2048, 725],
+  "lua_position": [-320, -40],
   "layers": [
     {
-      "id": "night-sky",
+      "id": "sky",
+      "file": "images/stages/drowned-dial/sky.png",
       "depth": "far",
-      "description": "Ink-blue clouded night with sparse salt-white stars; leave clear contrast behind the characters.",
-      "parallax": [0.12, 0.12]
+      "description": "Full-scene backplate from the cleaned panorama, with an atmospheric fill behind transparent margins.",
+      "parallax": [0.7, 0.7]
     },
     {
-      "id": "moon-and-beacon",
-      "depth": "far-middle",
-      "description": "Low ivory moon. A broad lighthouse beam cuts diagonally across sea haze; beam stays soft and transparent.",
-      "parallax": [0.2, 0.2]
-    },
-    {
-      "id": "drowned-water",
+      "id": "sea",
+      "file": "images/stages/drowned-dial/sea.png",
       "depth": "middle",
-      "description": "Still dark-teal water, broken by thin reflected moonlight and occasional buoy rings.",
-      "parallax": [0.35, 0.35]
+      "description": "Transparent aligned crop patch from the flattened panorama; retains source pixels within its crop bounds.",
+      "parallax": [0.7, 0.7]
     },
     {
-      "id": "lighthouse-and-booth",
+      "id": "structures",
+      "file": "images/stages/drowned-dial/structures.png",
       "depth": "middle",
-      "description": "Short lighthouse tower at left with a brass lantern room; the attached radio booth has a round dial window, aerial, cable coil, and one amber ON AIR lamp.",
+      "description": "Transparent aligned region patch from the flattened panorama; not a clean isolated lighthouse mask.",
+      "parallax": [0.7, 0.7]
+    },
+    {
+      "id": "lighting-fx",
+      "file": "images/stages/drowned-dial/lighting-fx.png",
+      "depth": "atmosphere",
+      "description": "Soft extracted beacon cone, separated so per-song alpha can dim or flare it.",
       "parallax": [0.7, 0.7]
     },
     {
       "id": "boardwalk",
+      "file": "images/stages/drowned-dial/boardwalk.png",
       "depth": "near",
-      "description": "Weathered planks, uneven posts, rope rail, tide marks, and a few scattered shells. A low foreground lip frames the characters without covering their feet.",
-      "parallax": [1, 1]
-    },
-    {
-      "id": "lighting-overlays",
-      "depth": "scene",
-      "description": "Soft beacon glow, radio-lamp pulse, signal-noise tint, and final-song dawn tint; keep overlays subtle and behind character art.",
-      "parallax": [0, 0]
+      "description": "Transparent aligned lower region patch from the flattened panorama; overlaps the backplate to avoid seams.",
+      "parallax": [0.7, 0.7]
     }
   ],
   "song_states": {
     "Tidebound": {
       "mood": "playful, moonlit sway",
-      "beacon_alpha": 0.16,
-      "radio_glow_alpha": 0.35,
-      "static_alpha": 0.015,
-      "dawn_alpha": 0
+      "lighting_alpha": 0.78
     },
     "Static Bloom": {
-      "mood": "uneasy signal bloom; brief lamp flicker on the beat",
-      "beacon_alpha": 0.045,
-      "radio_glow_alpha": 0.78,
-      "static_alpha": 0.22,
-      "dawn_alpha": 0
+      "mood": "uneasy signal bloom; beacon pulses on alternating beats",
+      "lighting_alpha": 0.3
     },
     "Last Transmission": {
-      "mood": "clearer beacon and first warm edge of dawn",
-      "beacon_alpha": 0.32,
-      "radio_glow_alpha": 0.5,
-      "static_alpha": 0,
-      "dawn_alpha": 0.12
+      "mood": "clearer beacon and warm edge of dawn",
+      "lighting_alpha": 1
     }
   },
-  "implementation_note": "This JSON is an art/design companion, not a Psych Engine stage parser input. The Lua file loads the generated PNG layers from images/stages/drowned-dial/ and applies per-song alpha changes; replace these placeholder layers with final art later."
+  "implementation_note": "All stage images share a canvas and scroll factor to preserve alignment. Because the supplied source is flattened, the backplate is authoritative and the named region PNGs are overlapping transparent crop patches, not recovered original object layers. The patches preserve original panorama pixels to avoid seams. This JSON is descriptive and is not parsed by Psych Engine."
 }
