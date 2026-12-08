@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="morrow.png">
+  <SubTexture name="Morrow Idle0000" x="0" y="0" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Sing Left0000" x="600" y="0" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Sing Down0000" x="1200" y="0" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Sing Up0000" x="0" y="680" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Sing Right0000" x="600" y="680" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Miss Left0000" x="1200" y="680" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Miss Down0000" x="0" y="1360" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Miss Up0000" x="600" y="1360" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+  <SubTexture name="Morrow Miss Right0000" x="1200" y="1360" width="600" height="680" frameX="0" frameY="0" frameWidth="600" frameHeight="680" />
+</TextureAtlas>

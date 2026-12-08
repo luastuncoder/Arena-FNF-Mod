@@ -1,0 +1,61 @@
+{
+  "stage": "The Drowned Dial",
+  "engine_entry": "stages/drowned-dial.lua",
+  "companion_document": true,
+  "source_sheet": "User-provided flattened panorama with labeled lower reference cards. The panorama is used as the clean backplate; its source art cannot be perfectly separated into original objects.",
+  "canvas_reference": [2048, 1080],
+  "art_bounds": [0, 0, 2048, 725],
+  "lua_position": [-320, -40],
+  "layers": [
+    {
+      "id": "sky",
+      "file": "images/stages/drowned-dial/sky.png",
+      "depth": "far",
+      "description": "Full-scene backplate from the cleaned panorama, with an atmospheric fill behind transparent margins.",
+      "parallax": [0.7, 0.7]
+    },
+    {
+      "id": "sea",
+      "file": "images/stages/drowned-dial/sea.png",
+      "depth": "middle",
+      "description": "Transparent aligned crop patch from the flattened panorama; retains source pixels within its crop bounds.",
+      "parallax": [0.7, 0.7]
+    },
+    {
+      "id": "structures",
+      "file": "images/stages/drowned-dial/structures.png",
+      "depth": "middle",
+      "description": "Transparent aligned region patch from the flattened panorama; not a clean isolated lighthouse mask.",
+      "parallax": [0.7, 0.7]
+    },
+    {
+      "id": "lighting-fx",
+      "file": "images/stages/drowned-dial/lighting-fx.png",
+      "depth": "atmosphere",
+      "description": "Soft extracted beacon cone, separated so per-song alpha can dim or flare it.",
+      "parallax": [0.7, 0.7]
+    },
+    {
+      "id": "boardwalk",
+      "file": "images/stages/drowned-dial/boardwalk.png",
+      "depth": "near",
+      "description": "Transparent aligned lower region patch from the flattened panorama; overlaps the backplate to avoid seams.",
+      "parallax": [0.7, 0.7]
+    }
+  ],
+  "song_states": {
+    "Tidebound": {
+      "mood": "playful, moonlit sway",
+      "lighting_alpha": 0.78
+    },
+    "Static Bloom": {
+      "mood": "uneasy signal bloom; beacon pulses on alternating beats",
+      "lighting_alpha": 0.3
+    },
+    "Last Transmission": {
+      "mood": "clearer beacon and warm edge of dawn",
+      "lighting_alpha": 1
+    }
+  },
+  "implementation_note": "All stage images share a canvas and scroll factor to preserve alignment. Because the supplied source is flattened, the backplate is authoritative and the named region PNGs are overlapping transparent crop patches, not recovered original object layers. The patches preserve original panorama pixels to avoid seams. This JSON is descriptive and is not parsed by Psych Engine."
+}
